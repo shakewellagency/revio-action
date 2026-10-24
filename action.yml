@@ -1,4 +1,4 @@
-name: 'Revio AI Code Review'
+name: 'Jasper AI Code Review'
 description: 'Automated AI-powered code review for pull requests. Get instant feedback on code quality, security, and best practices.'
 author: 'Shakewell Agency'
 
@@ -8,7 +8,7 @@ branding:
 
 inputs:
   api_token:
-    description: 'Revio API token (store in secrets as REVIO_API_TOKEN)'
+    description: 'Jasper API token (store in secrets as REVIO_API_TOKEN)'
     required: true
 
   base_branch:
@@ -48,7 +48,7 @@ inputs:
 
 outputs:
   review_url:
-    description: 'URL to the full review in Revio dashboard'
+    description: 'URL to the full review in Jasper dashboard'
     value: ${{ steps.review.outputs.review_url }}
 
   verdict:
@@ -71,15 +71,15 @@ runs:
       with:
         node-version: '20'
 
-    - name: Install Revio CLI
+    - name: Install Jasper CLI
       shell: bash
       run: |
-        echo "::group::Installing Revio CLI"
-        npm install -g @revio/cli@latest
-        echo "Revio CLI version: $(revio --version)"
+        echo "::group::Installing Jasper CLI"
+        npm install -g @jasper/cli@latest
+        echo "Jasper CLI version: $(jasper --version)"
         echo "::endgroup::"
 
-    - name: Run Revio Review
+    - name: Run Jasper Review
       id: review
       shell: bash
       working-directory: ${{ inputs.working_directory }}
@@ -118,23 +118,23 @@ runs:
         ARGS="$ARGS --ci"
 
         # JSON output for parsing
-        ARGS="$ARGS --json-output /tmp/revio-result.json"
+        ARGS="$ARGS --json-output /tmp/jasper-result.json"
 
-        echo "Running: revio review $ARGS"
+        echo "Running: jasper review $ARGS"
         echo "::endgroup::"
 
         # Run the review
         set +e
-        eval "revio review $ARGS"
+        eval "jasper review $ARGS"
         REVIEW_EXIT_CODE=$?
         set -e
 
         # Parse results if JSON output exists
-        if [ -f /tmp/revio-result.json ]; then
-          REVIEW_URL=$(jq -r '.review_url // ""' /tmp/revio-result.json)
-          VERDICT=$(jq -r '.verdict // "unknown"' /tmp/revio-result.json)
-          ISSUES_COUNT=$(jq -r '.issues_count // 0' /tmp/revio-result.json)
-          CRITICAL_COUNT=$(jq -r '.critical_count // 0' /tmp/revio-result.json)
+        if [ -f /tmp/jasper-result.json ]; then
+          REVIEW_URL=$(jq -r '.review_url // ""' /tmp/jasper-result.json)
+          VERDICT=$(jq -r '.verdict // "unknown"' /tmp/jasper-result.json)
+          ISSUES_COUNT=$(jq -r '.issues_count // 0' /tmp/jasper-result.json)
+          CRITICAL_COUNT=$(jq -r '.critical_count // 0' /tmp/jasper-result.json)
 
           echo "review_url=$REVIEW_URL" >> $GITHUB_OUTPUT
           echo "verdict=$VERDICT" >> $GITHUB_OUTPUT
@@ -142,7 +142,7 @@ runs:
           echo "critical_count=$CRITICAL_COUNT" >> $GITHUB_OUTPUT
 
           # Summary
-          echo "## Revio AI Review Results" >> $GITHUB_STEP_SUMMARY
+          echo "## Jasper AI Review Results" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
           echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
@@ -150,7 +150,7 @@ runs:
           echo "| Total Issues | $ISSUES_COUNT |" >> $GITHUB_STEP_SUMMARY
           echo "| Critical Issues | $CRITICAL_COUNT |" >> $GITHUB_STEP_SUMMARY
           if [ -n "$REVIEW_URL" ]; then
-            echo "| Full Review | [View in Revio]($REVIEW_URL) |" >> $GITHUB_STEP_SUMMARY
+            echo "| Full Review | [View in Jasper]($REVIEW_URL) |" >> $GITHUB_STEP_SUMMARY
           fi
         fi
 
@@ -173,5 +173,5 @@ runs:
       if: inputs.output_format == 'sarif' && always()
       uses: github/codeql-action/upload-sarif@v3
       with:
-        sarif_file: revio-results.sarif
+        sarif_file: jasper-results.sarif
       continue-on-error: true

@@ -1,13 +1,13 @@
-# Revio AI Code Review Action
+# Jasper AI Code Review Action
 
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Revio%20AI%20Review-blue?logo=github)](https://github.com/marketplace/actions/revio-ai-code-review)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Jasper%20AI%20Review-blue?logo=github)](https://github.com/marketplace/actions/jasper-ai-code-review)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Automated AI-powered code review for your pull requests. Get instant feedback on code quality, security vulnerabilities, and best practices.
 
 ## Features
 
-- **Intelligent Analysis** - Advanced code review powered by Revio
+- **Intelligent Analysis** - Advanced code review powered by Jasper
 - **Inline Annotations** - Issues appear directly on changed lines in GitHub
 - **Security Scanning** - SARIF output integrates with GitHub Security tab
 - **Configurable Strictness** - Fail builds on critical issues or any issues
@@ -18,8 +18,8 @@ Automated AI-powered code review for your pull requests. Get instant feedback on
 Add this workflow to your repository:
 
 ```yaml
-# .github/workflows/revio-review.yml
-name: Revio AI Review
+# .github/workflows/jasper-review.yml
+name: Jasper AI Review
 
 on:
   pull_request:
@@ -37,14 +37,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: shakewellagency/revio-action@v1
+      - uses: shakewellagency/jasper-action@v1
         with:
           api_token: ${{ secrets.REVIO_API_TOKEN }}
 ```
 
 ## Getting Your API Token
 
-1. Sign up at [revio.shakewell.agency](https://revio.shakewell.agency)
+1. Sign up at [heyjasper.ai](https://heyjasper.ai)
 2. Go to **Settings** > **API Tokens**
 3. Generate a new token with `reviews:write` scope
 4. Add it to your repository secrets as `REVIO_API_TOKEN`
@@ -53,7 +53,7 @@ jobs:
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `api_token` | Revio API token | Yes | - |
+| `api_token` | Jasper API token | Yes | - |
 | `base_branch` | Base branch to compare against | No | PR base branch |
 | `fail_on` | When to fail: `none`, `critical`, `any` | No | `none` |
 | `exclude` | File patterns to exclude (comma-separated) | No | - |
@@ -66,7 +66,7 @@ jobs:
 
 | Output | Description |
 |--------|-------------|
-| `review_url` | URL to full review in Revio dashboard |
+| `review_url` | URL to full review in Jasper dashboard |
 | `verdict` | Review verdict: `approved`, `needs_changes`, `critical` |
 | `issues_count` | Total number of issues found |
 | `critical_count` | Number of critical issues |
@@ -76,7 +76,7 @@ jobs:
 ### Fail on Critical Issues
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
     fail_on: critical
@@ -85,7 +85,7 @@ jobs:
 ### Exclude Test Files
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
     exclude: '**/*.test.js,**/*.spec.ts,**/tests/**'
@@ -94,7 +94,7 @@ jobs:
 ### SARIF Output for Security Tab
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
     output_format: sarif
@@ -105,7 +105,7 @@ This uploads results to GitHub's Security tab under Code Scanning alerts.
 ### Review Only Specific Files
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
     include: 'src/**/*.ts,lib/**/*.ts'
@@ -114,7 +114,7 @@ This uploads results to GitHub's Security tab under Code Scanning alerts.
 ### Monorepo - Review Specific Package
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
     working_directory: 'packages/api'
@@ -123,7 +123,7 @@ This uploads results to GitHub's Security tab under Code Scanning alerts.
 ### Use Outputs in Subsequent Steps
 
 ```yaml
-- uses: shakewellagency/revio-action@v1
+- uses: shakewellagency/jasper-action@v1
   id: review
   with:
     api_token: ${{ secrets.REVIO_API_TOKEN }}
@@ -158,8 +158,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: shakewellagency/revio-action@v1
-        id: revio
+      - uses: shakewellagency/jasper-action@v1
+        id: jasper
         with:
           api_token: ${{ secrets.REVIO_API_TOKEN }}
           fail_on: critical
@@ -169,9 +169,9 @@ jobs:
       - name: Review Summary
         if: always()
         run: |
-          echo "Verdict: ${{ steps.revio.outputs.verdict }}"
-          echo "Issues: ${{ steps.revio.outputs.issues_count }}"
-          echo "Critical: ${{ steps.revio.outputs.critical_count }}"
+          echo "Verdict: ${{ steps.jasper.outputs.verdict }}"
+          echo "Issues: ${{ steps.jasper.outputs.issues_count }}"
+          echo "Critical: ${{ steps.jasper.outputs.critical_count }}"
 ```
 
 ## Comparison with Webhook Reviews
@@ -203,8 +203,8 @@ jobs:
 
 ## Support
 
-- **Website:** [revio.shakewell.agency](https://revio.shakewell.agency)
-- **Issues:** [GitHub Issues](https://github.com/shakewellagency/revio-action/issues)
+- **Website:** [heyjasper.ai](https://heyjasper.ai)
+- **Issues:** [GitHub Issues](https://github.com/shakewellagency/jasper-action/issues)
 - **Email:** support@shakewell.agency
 
 ## License
