@@ -46,6 +46,11 @@ inputs:
     required: false
     default: '.'
 
+  node_version:
+    description: 'Node.js version to install for the review. Note: this changes the Node on PATH for later steps in the calling job.'
+    required: false
+    default: '24'
+
 outputs:
   review_url:
     description: 'URL to the full review in Revio dashboard'
@@ -69,7 +74,8 @@ runs:
     - name: Setup Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: '24'
+        node-version: ${{ inputs.node_version }}
+        package-manager-cache: false
 
     - name: Install Revio CLI
       shell: bash

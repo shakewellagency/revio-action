@@ -61,6 +61,7 @@ jobs:
 | `output_format` | Format: `annotations`, `sarif`, `summary` | No | `annotations` |
 | `post_comment` | Post summary as PR comment | No | `true` |
 | `working_directory` | Working directory for review | No | `.` |
+| `node_version` | Node.js version installed by the action. It stays on PATH for later steps in your job. | No | `24` |
 
 ## Outputs
 
