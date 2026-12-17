@@ -46,6 +46,11 @@ inputs:
     required: false
     default: '.'
 
+  node_version:
+    description: 'Node.js version to install for the review. Note: this changes the Node on PATH for later steps in the calling job.'
+    required: false
+    default: '24'
+
 outputs:
   review_url:
     description: 'URL to the full review in Revio dashboard'
@@ -67,9 +72,10 @@ runs:
   using: 'composite'
   steps:
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
-        node-version: '20'
+        node-version: ${{ inputs.node_version }}
+        package-manager-cache: false
 
     - name: Install Revio CLI
       shell: bash
@@ -171,7 +177,7 @@ runs:
 
     - name: Upload SARIF (if enabled)
       if: inputs.output_format == 'sarif' && always()
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: revio-results.sarif
       continue-on-error: true
